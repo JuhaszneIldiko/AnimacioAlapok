@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Animáció Iskola - Teljes Tananyag</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="lesson-card">
+            <h1>✨ CSS Animáció Alapok</h1>
+            <p>Üdvözlünk a CSS animációk világában! Itt megtanulhatod, hogyan lehelj életet az unalmas weboldalakba.</p>
+
+            <br>
+            <h2>1. A Nagy Alapvetés: Mi az az animáció?</h2>
+            <p>A böngésző alapból ha azt mondod neki, hogy a gomb legyen piros helyett kék, ő egy tizedmásodperc alatt
+                átváltja. Az animáció lényege, hogy <strong>időt adunk a változásnak.</strong></p>
+
+            <br>
+            <h2>2. A legfontosabb eszköz: a transition</h2>
+            <p>Ez az "átmenet". Ezt nem a mozgásra adjuk rá, hanem arra az elemre, <strong>amit mozgatni
+                    akarunk.</strong></p>
+            <div class="grid-info">
+                <div class="info-box">
+                    <strong>Hova írjuk?</strong> Mindig az elem alapállapotához!
+                </div>
+            </div>
+
+            <div class="example-code">
+                <pre>
+.doboz {
+  background-color: red;
+  <span class="comment">/* "Figyelj doboz! Ha bármid megváltozik, azt 0.5s alatt csináld!" */</span>
+  transition: 0.5s; 
+}
+
+.doboz:hover {
+  background-color: blue; <span class="comment">/* Lassan átúszik kékbe */</span>
+}</pre>
+
+            </div>
+
+            <br>
+            <h2>3. A 3 bűvös szó (Paraméterek)</h2>
+            <p>A transition után három dolgot adhatsz meg (de az idő a legfontosabb):</p>
+            <div class="grid-info">
+                <div class="info-box">
+                    <strong>Mit?</strong> (Pl. <code>background</code>, <code>width</code>, vagy <code>all</code> – ez
+                    mindenre figyel).
+                </div>
+                <div class="info-box">
+                    <strong>Mennyi ideig?</strong> (Pl. <code>0.3s</code> vagy <code>2s</code>).
+                </div>
+                <div class="info-box">
+                    <strong>Hogyan?</strong> (Pl. <code>ease-in</code> – lassan indul, <code>linear</code> – egyforma
+                    sebesség).
+                </div>
+            </div>
+            <p style="margin-top: 10px;"><strong>Példa:</strong> <code>transition: all 0.8s ease-in-out;</code></p>
+
+            <br><br>
+            <h2>4. A "Trükkös" Mozgatás: transform</h2>
+            <p>Ha egy elemet el akarsz tolni, forgatni vagy nagyítani, ne a margókkal szerencsétlenkedj! Használd a
+                <code>transform</code> tulajdonságot.
+            </p>
+
+            <table>
+                <tr style="background: var(--primary); color: white;">
+                    <th>Parancs</th>
+                    <th>Mit csinál?</th>
+                    <th>Példa</th>
+                </tr>
+                <tr>
+                    <td><strong>scale</strong></td>
+                    <td>Nagyítás / Kicsinyítés</td>
+                    <td><code>transform: scale(1.2);</code></td>
+                </tr>
+                <tr>
+                    <td><strong>rotate</strong></td>
+                    <td>Forgatás</td>
+                    <td><code>transform: rotate(45deg);</code></td>
+                </tr>
+                <tr>
+                    <td><strong>translate</strong></td>
+                    <td>Eltolás</td>
+                    <td><code>transform: translateX(50px);</code></td>
+                </tr>
+            </table>
+
+            <br><br>
+            <h2>5. Profi szint: A "Végtelen" animáció (@keyframes)</h2>
+            <p>Ha azt akarod, hogy valami magától mozogjon (mint egy villogó reklám), akkor egy
+                <strong>forgatókönyv</strong> kell.
+            </p>
+
+            <p><strong>1. lépés: Megírod a forgatókönyvet:</strong></p>
+            <pre>
+@keyframes pulzalas {
+  0%   { transform: scale(1); }    <span class="comment">/* Kezdetkor */</span>
+  50%  { transform: scale(1.2); }  <span class="comment">/* Félúton nagyobb */</span>
+  100% { transform: scale(1); }    <span class="comment">/* A végén alapméret */</span>
+}</pre>
+
+            <p><strong>2. lépés: Rákötöd a dobozra:</strong></p>
+            <pre>
+.labda {
+  animation-name: pulzalas;
+  animation-duration: 2s;
+  animation-iteration-count: infinite; <span class="comment">/* Sose hagyja abba! */</span>
+}</pre>
+
+            <br>
+            <div class="grid-info2">
+                <div class="info-box">
+                    <strong>Időzítés (animation-timing-function):</strong>
+                    <p> <code> linear</code> (Egyenletes): végig pontosan ugyanazzal a sebességgel mozog.</p>
+
+                    <p> <code> ease</code>: Alapértelmezett. Lassan indul, középen felgyorsul, a végén pedig finoman
+                        lelassul. </p>
+
+                    <p> <code> ease-in </code>: Nagyon lassan indul el, majd a végére felgyorsul. </p>
+                    <p> <code> ease-out </code>: Gyorsan indul, majd a végén finoman fékez le. </p>
+                    <p> <code> steps(szám) </code>:Ez a "darabos" mozgás. Nem folyamatosan csúszik az elem, hanem
+                        ugrásokban halad.
+
+
+                </div>
+
+
+                <div class="info-box">
+                    <strong>Ismétlésszám (animation-iteration-count): </strong> <code>infinite</code> vagy pl.
+                    <code>3</code> (konkrét szám).
+                </div>
+                <div class="info-box">
+                    <strong>Irányok (animation-direction):</strong>
+                    <br>
+
+                    <p> <code> normal</code>: Elmegy a végére, majd visszaugrik az elejére és újraindul.</p>
+
+                    <p> <code> reverse</code>: Visszafelé játssza le a mozgást (100% → 0%).</p>
+
+                    <p> <code> alternate</code>: Odavissza! Elmegy a végére, majd vissza az elejére. Folyamatos a
+                        mozgás.
+                    </p>
+                    <p> <code> alternate-reverse:</code> Fordított oda-vissza:</p>
+
+                </div>
+            </div>
+            <br>
+            <h2>💡 6. Mikor induljon el az animáció?</h2>
+            <div class="grid-info">
+                <div class="info-box">
+                    <strong>Végtelen (Automatikus):</strong> Az elemre magára írjuk az <code>animation</code> kódot. Az
+                    oldal betöltésekor azonnal elindul.
+                </div>
+                <div class="info-box">
+                    <strong>Interaktív (Eseményre):</strong> Az <code>animation</code> kódot a <code>:hover</code>
+                    állapotba írjuk. Csak akkor indul el, ha az egeret fölé visszük.
+                </div>
+
+            </div>
+            <pre>
+/* Magától forog */
+.automata-kerek {
+    animation: forog 2s infinite linear;
+}
+
+/* Csak ha rámutatsz, akkor kezd el forogni */
+.automata-kerek:hover {
+    animation: forog 2s infinite linear;
+}
+    </pre>
+        </div>
+
+        <div class="lesson-card">
+            <h2>🧪 Animációs gyakorlat:</h2>
+            <p>Próbáld ki élőben, amit tanultál! Írd be az értékeket és figyeld a dobozt.</p>
+
+            <div class="level">
+                <h3>1. Feladat: Az Inga mozgás</h3>
+                <p>Állítsd be, hogy a doboz <code>alternate</code> (odavissza) vagy
+                    (<code> normal reverse alternate-reverse  </code>) mozogjon és <code>infinite</code>
+                    (végtelenül) vagy megadott ismétlésszámszor <code>2</code> !</p>
+                <p>animation: [név] [időtartam] [időzítés] [ismétlés] [irány];</p>
+                <div class="flex-lab">
+                    <div class="controls">
+                        <label>CSS kód:</label>
+                        <input type="text" id="in1" placeholder="lebeg 1s infinite alternate" oninput="run(1)">
+                        <pre>
+@keyframes lebeg {
+    from {transform: translateY(0);}
+    to {transform: translateY(-40px);}
+}
+</pre>
+
+
+                    </div>
+                    <div class="preview">
+                        <div id="box1" class="box">LEBEG</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="level">
+                <h3>2. Feladat: A darabos forgás</h3>
+                <p>Használd a <code>steps(8)</code> értéket, hogy a forgás ne legyen sima, hanem 8 darabos lépésben
+                    történjen meg! Próbáld más értékkel is, pl. <code> steps(4) </code>, <code> ease</code> vagy
+                    <code>linear</code> ...
+                </p>
+                <p>animation: [név] [időtartam] [időzítés] [ismétlés] [irány];</p>
+                <div class="flex-lab">
+                    <div class="controls">
+                        <label>CSS kód:</label>
+                        <input type="text" id="in2" placeholder="forog 2s infinite steps(8)" oninput="run(2)">
+                        <pre>
+@keyframes forog {
+    from {transform: rotate(0deg);}
+    to {transform: rotate(360deg);}
+}
+                    </pre>
+
+                    </div>
+                    <div class="preview">
+                        <div id="box2" class="box">FOROG</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="level">
+                <h3>3. Feladat: Színátmenet lassítása</h3>
+                <p>Állíts be egy nagyon lassú (pl. <code>5s</code>) színesedést, ami <code>alternate</code> módban
+                    váltogat!</p>
+                <p>animation: [név] [időtartam] [időzítés] [ismétlés] [irány];</p>
+                <div class="flex-lab">
+                    <div class="controls">
+                        <label>CSS kód:</label>
+
+                        <input type="text" id="in3" placeholder="szinesedik 5s infinite alternate" oninput="run(3)">
+                        <pre>
+@keyframes szinesedik {
+    0% { background: #12f325; }
+    50% { background: #e74c3c; }
+    100% { background: #d287ef; }
+}
+    </pre>
+                    </div>
+                    <div class="preview">
+                        <div id="box3" class="box">SZÍN</div>
+                    </div>
+                </div>
+            </div>
+
+            <p style="text-align: center; margin-top: 20px; color: #7f8c8d; font-size: 0.9em;">
+                Tipp: Ha elrontod, csak töröld ki a szöveget és kezdd újra!
+            </p>
+        </div>
+
+        <div class="container">
+            <h1 style="text-align: center; margin-bottom: 40px;">💡 CSS Animációs Példatár</h1>
+
+            <div class="example-card">
+                <div class="example-header">
+                    <h3>1. A Betöltő (Spinner)</h3>
+                    <div class="spinner"></div>
+                </div>
+                <p>Ezt használják a weboldalak, amíg a tartalom töltődik. Egyenletes, végtelen forgás.</p>
+                <pre>
+<span class="comment">/* A forma kialakítása */</span>
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #eee;
+    border-top: 4px solid #4a90e2; <span class="comment">/* Csak a teteje színes */</span>
+    border-radius: 50%;
+
+    <span class="comment">/* Animáció beállítása */</span>
+    <span class="comment">//Végezd el a pörgetést, 1 másodperc alatt, egyenletesen, végtelen alkalommal.</span>
+    <span class="comment">//animation: porges 1s linear infinite</span>
+    
+    animation-name: porges;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear; <span class="comment">/* Egyenletes sebesség */</span>
+}
+
+<span class="comment">/* Forgatókönyv: 0-tól 360 fokig */</span>
+@keyframes porges {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}</pre>
+            </div>
+
+            <div class="example-card">
+                <div class="example-header">
+                    <h3>2. Ugráló Pont</h3>
+                    <div class="pont"></div>
+                </div>
+                <p>Gyakori üzenetküldő alkalmazásoknál. Fel-le mozgatás az Y tengelyen.</p>
+                <pre>
+<span class="comment">/* A kis kör alapstílusa */</span>
+.pont {
+    width: 25px;
+    height: 25px;
+    background: #f39c12;
+    border-radius: 50%;
+
+    <span class="comment">//"Végezd el a pattogást, 0.6 másodperc alatt, egyenletesen, végtelen alkalommal, odavissza."</span>
+    <span class="comment">//animation: pattog 0.6s linear infinite alternate;</span>
+
+    animation-name: pattog;
+    animation-duration: 0.6s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate; <span class="comment">/* Odavissza mozog */</span>
+    animation-timing-function: linear;
+}
+
+<span class="comment">/* Forgatókönyv százalékokkal */</span>
+@keyframes pattog {
+    0%   { transform: translateY(0); }     <span class="comment">/* Alaphelyzet */</span>
+    50%  { transform: translateY(-15px); } <span class="comment">/* Felugrik */</span>
+    100% { transform: translateY(0); }     <span class="comment">/* Visszaér */</span>
+}</pre>
+            </div>
+
+            <div class="example-card">
+                <div class="example-header">
+                    <h3>3. Lüktető Jelzés (Pulse)</h3>
+                    <div class="lukto-kor"></div>
+                </div>
+                <p>Figyelemfelkeltő effekt gombokhoz vagy értesítésekhez.</p>
+                <pre>
+<span class="comment">/* A lüktető elem */</span>
+.jelzo {
+    width: 30px;
+    height: 30px;
+    background: #e74c3c;
+    border-radius: 50%;
+
+    animation: luktetes 1.5s linear infinite;
+}
+
+<span class="comment">/* Forgatókönyv: méret és árnyék változtatása */</span>
+@keyframes luktetes {
+    0% { 
+        transform: scale(1); 
+        box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7); 
+    }
+    70% { 
+        transform: scale(1.2); 
+        box-shadow: 0 0 0 10px rgba(231, 76, 60, 0); 
+    }
+    100% { 
+        transform: scale(1); 
+        box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); 
+    }
+}</pre>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <h2> Gyakorló feladatok</h2>
+
+
+            <div class="level-box">
+                <h3>1. SZINT: A "változó" gomb (Transition)</h3>
+                <p><strong>Feladat:</strong> Készíts egy gombot, ami ha fölé viszed az egeret, lassan megváltoztatja a
+                    színét!</p>
+                <ul>
+                    <li><strong>Alapállapot:</strong> Kék háttér, fehér szöveg.</li>
+                    <li><strong>Változás (Hover):</strong> Legyen narancssárga a háttér.</li>
+                    <li><strong>Elvárás:</strong> Ne azonnal ugorjon át a szín, hanem 0.5 másodperc alatt "ússzon át"!
+                    </li>
+                </ul>
+                <p><em>💡 Segítség:</em> A <code>transition: 0.5s;</code> kódot az alapállapothoz (pl.
+                    <code>.gomb</code>) írd!</p>
+            </div>
+            <hr>
+
+            <div class="level-box">
+                <h3>2. SZINT: A "Növekvő" kép (Transform + Transition)</h3>
+                <p><strong>Feladat:</strong> Készíts egy négyzetet, ami "kiugrik" a képernyőből, ha rámutatsz!</p>
+                <ul>
+                    <li><strong>Változás (Hover):</strong> Nőjön meg 1.2-szeresére.</li>
+                    <li><strong>Elvárás:</strong> A mozgás ne legyen gépies! Használd az <code>ease-out</code>
+                        időzítést.</li>
+                </ul>
+                <p><em>💡 Segítség:</em> Használd a <code>transform: scale(1.2);</code> parancsot és a
+                    <code>transition: all 0.3s ease-out;</code> beállítást.</p>
+            </div>
+
+            <hr>
+
+            <div class="level-box">
+                <h3>3. SZINT: A "Rendőrautó" (Keyframes alapok)</h3>
+                <p><strong>Feladat:</strong> Készíts egy piros kört, ami magától villog kék és piros között!</p>
+                <ul>
+                    <li><strong>Forgatókönyv (@keyframes):</strong> 0%-nál piros, 50%-nál kék, 100%-nál újra piros.</li>
+                    <li><strong>Beállítás:</strong> Az animáció tartson 1 másodpercig, és ismétlődjön végtelenül.</li>
+                </ul>
+                <p><em>💡 Segítség:</em> <code>animation: villog 1s infinite;</code></p>
+            </div>
+
+            <hr>
+
+            <div class="level-box">
+                <h3>4. SZINT: A "Pattogó labda" (Irányok és Időzítés)</h3>
+                <p><strong>Feladat:</strong> Készíts egy labdát, ami fel-le ugrál!</p>
+                <ul>
+                    <li><strong>Mozgás:</strong> Használd a <code>translateY</code> parancsot (0px-ről induljon,
+                        -50px-ig ugorjon).</li>
+                    <li><strong>Elvárás:</strong> A labda ne "teleportáljon" vissza a földre, hanem folyamatosan
+                        pattogjon oda-vissza!</li>
+                </ul>
+                <p><em>💡 Segítség:</em> Használd az <code>alternate</code> irányt:
+                    <code>animation: pattog 0.8s linear infinite alternate;</code></p>
+            </div>
+
+            <hr>
+
+            <div class="level-box">
+                <h3>5. SZINT: A "Ketyegő óra" (A Steps trükk)</h3>
+                <p><strong>Feladat:</strong> Készíts egy vonalat (mutatót), ami körbejár, de "darabosan"!</p>
+                <ul>
+                    <li><strong>Mozgás:</strong> Forgatás <code>rotate(0deg)</code>-től <code>rotate(360deg)</code>-ig.
+                    </li>
+                    <li><strong>Elvárás:</strong> Ne folyamatosan csússzon a mutató, hanem "ketyegjen" 12 lépésben (mint
+                        egy falióra).</li>
+                </ul>
+                <p><em>💡 Segítség:</em> Használd a <code>steps(12)</code> időzítést az animáció beállításánál!</p>
+            </div>
+
+        </div>
+    </div>
+<script src="script.js"></script>
+
+</body>
+
+</html>
